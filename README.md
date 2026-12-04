@@ -104,17 +104,19 @@ PASS  无蓄力（松手后只受 g）  Δvy=613.500 expected=613.500
 
 ```
 src/
-├── Program.cs        启动、单实例、能力自检
-├── MouseHook.cs      WH_MOUSE_LL + pt 增量重建
-├── PhysicsLoop.cs    240Hz：a = g + k·v手；水平直跟；地板反弹；Ctrl 还原
-├── ScreenBounds.cs   多屏工作区地板
-├── State.cs          共享状态
-├── Config.cs         配置持久化
-├── TrayApp.cs        托盘 + 热键
-├── SettingsForm.cs   4 滑杆设置窗
+├── Program.cs        启动、单实例、能力自检、参数解析
+├── MouseHook.cs      WH_MOUSE_LL + pt 增量重建 + 安装时间
+├── PhysicsCore.cs    纯物理：a = g + k·v手、积分与反弹（生产与自检共用）
+├── PhysicsLoop.cs    240Hz 循环：控制面、看门狗、地板、提交位置
+├── Coord.cs          加锁坐标对（防轴向撕裂）
+├── ScreenBounds.cs   多屏工作区地板 + 显示变化失效
+├── State.cs          三线程共享状态
+├── Config.cs         配置持久化 + 越界钳制
+├── TrayApp.cs        托盘、热键、状态刷新、启动弹窗
+├── SettingsForm.cs   4 滑杆 + 启用重力开关
 ├── Win32.cs          P/Invoke
-├── Log.cs / Paths.cs 日志与数据目录
-└── SelfTest.cs       验证 a≡g 与「无储存」（--selftest）
+├── Log.cs / Paths.cs 日志轮转与数据目录
+└── SelfTest.cs       9 条断言，失败返回非零（--selftest）
 ```
 
 编译：
@@ -124,3 +126,7 @@ dotnet publish src/GravityCursor.csproj -c Release -r win-x64 --self-contained t
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
   -p:EnableCompressionInSingleFile=true -o publish
 ```
+
+## 许可证
+
+[MIT](LICENSE) © 2026 Alnita-M
