@@ -2,6 +2,8 @@
 
 让 **Windows 的真实鼠标光标**受重力。手是**力源**，不是位置约束。
 
+> **下载**：[Releases](https://github.com/Alnita-M/GravityCursor/releases/latest) 里的 `GravityCursor.exe`（自包含单文件，约 47MB，双击即用，无需安装 .NET）。
+
 ## 物理模型
 
 ```
