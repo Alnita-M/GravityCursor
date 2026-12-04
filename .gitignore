@@ -1,0 +1,26 @@
+# 构建输出
+bin/
+obj/
+publish/
+.selftest/
+.bundle/
+.tmp/
+.data/
+
+# 二进制（发布版走 GitHub Releases，不进仓库）
+*.exe
+*.dll
+*.pdb
+*.nupkg
+
+# 本地数据
+config.json
+selftest.txt
+*.log
+*.log.old
+
+# 编辑器
+.vs/
+.idea/
+*.user
+*.suo
