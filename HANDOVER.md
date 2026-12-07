@@ -59,6 +59,10 @@ GravityCursor/
 ├── tools/
 │   ├── make-icon.ps1      图标生成脚本（改图标后重跑）
 │   └── icon-preview.png   图标预览
+├── setup/
+│   ├── GravityCursor.iss  Inno Setup 安装脚本（逐用户安装）
+│   └── ChineseSimplified.isl
+├── dist/                  安装包输出（不入库）
 ├── README.md              面向使用者的说明
 └── PLAN.md                设计决策与历代版本的演进记录
 ```
@@ -263,6 +267,22 @@ dotnet publish src\GravityCursor.csproj -c Release -r win-x64 --self-contained t
 ```
 
 改图标后需重跑 `tools\make-icon.ps1`，把生成的 `app.ico` 放到 `src\`，再重新发布。
+
+### 安装包
+
+需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)（本机装在 `%LOCALAPPDATA%\Programs\Inno Setup 6`）：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" setup\GravityCursor.iss
+# 产物：dist\GravityCursor-Setup-<版本>.exe（约 42MB）
+```
+
+要点：
+
+- `PrivilegesRequired=lowest` + `{autopf}` → 装到 `%LOCALAPPDATA%\Programs\GravityCursor`，**不弹 UAC**
+- 安装/卸载前 `taskkill /F /IM GravityCursor.exe`
+- 开机自启写 `HKCU\...\Run`，值为 `"<app>\GravityCursor.exe" --tray-only`，卸载自动清除
+- 卸载时询问是否删除 `%APPDATA%\GravityCursor`；**静默卸载不删**（用 `WizardSilent()` 判断）
 
 ---
 

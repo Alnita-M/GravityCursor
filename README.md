@@ -2,7 +2,9 @@
 
 让 **Windows 的真实鼠标光标**受重力。
 
-> **下载**：[Releases](https://github.com/Alnita-M/GravityCursor/releases/latest) 里的 `GravityCursor.exe`（自包含单文件，约 47MB，双击即用，无需安装 .NET）。
+> **下载**：[Releases](https://github.com/Alnita-M/GravityCursor/releases/latest)
+> - **安装版** `GravityCursor-Setup-0.6.0.exe`：逐用户安装，**不需要管理员权限**，带开始菜单 / 可选桌面快捷方式 / 卸载项，可选开机自启
+> - **免安装版** `GravityCursor.exe`：自包含单文件，约 47MB，双击即用
 
 ## 物理模型
 
@@ -126,6 +128,15 @@ dotnet publish src/GravityCursor.csproj -c Release -r win-x64 --self-contained t
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
   -p:EnableCompressionInSingleFile=true -o publish
 ```
+
+打包安装程序（需要 [Inno Setup 6](https://jrsoftware.org/isinfo.php)）：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" setup\GravityCursor.iss
+# 产物：dist\GravityCursor-Setup-<版本>.exe
+```
+
+安装包行为：安装到 `%LOCALAPPDATA%\Programs\GravityCursor`，写入当前用户卸载项；安装/卸载前自动结束正在运行的实例；卸载时交互式询问是否删除配置（静默卸载保留配置）。
 
 ## 许可证
 
